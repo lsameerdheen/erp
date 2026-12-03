@@ -26,7 +26,7 @@ owasp-java-html-sanitizer = "20240325.1"
 libphonenumber = "8.13.55"
 icu4j = "76.1"
 # This is the last version with com.lowagie.text that is used (only) by PdfSurveyServices class.
-openpdf = "1.4.2"
+openpdf = "1.4.3"
 jakarta-mail-api = "2.1.5"
 angus-mail = "2.0.5"
 utils-mail-dkim = "3.3.0"
