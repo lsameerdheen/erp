@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://ofbiz.apache.org/dtds/services.xsd">
+    <description>Universal REST Gateway for all Apache OFBiz ERP Services</description>
+
+    <service name="executeAnyOfbizService" engine="groovy"
+             location="component://ofbiz-universal-rest/groovyScripts/UniversalDispatcher.groovy"
+             invoke="executeService" auth="true" export="true">
+        <description>Dynamically invokes any built-in OFBiz ERP service with user permission checks</description>
+        <attribute name="serviceName" type="String" mode="IN" optional="false"/>
+        <attribute name="payload" type="Map" mode="IN" optional="true"/>
+        <attribute name="result" type="Map" mode="OUT" optional="false"/>
+    </service>
+
+    <service name="listAllOfbizServices" engine="groovy"
+             location="component://ofbiz-universal-rest/groovyScripts/UniversalDispatcher.groovy"
+             invoke="listServices" auth="true" export="true">
+        <description>Lists all available OFBiz ERP services and their IN/OUT parameters</description>
+        <attribute name="filter" type="String" mode="IN" optional="true"/>
+        <attribute name="services" type="List" mode="OUT" optional="false"/>
+    </service>
+</services>

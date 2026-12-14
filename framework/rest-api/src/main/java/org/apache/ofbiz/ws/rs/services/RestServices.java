@@ -28,6 +28,7 @@ import org.apache.ofbiz.entity.util.EntityUtilProperties;
 import org.apache.ofbiz.service.DispatchContext;
 import org.apache.ofbiz.service.ServiceUtil;
 import org.apache.ofbiz.webapp.control.JWTManager;
+import org.apache.ofbiz.base.util.UtilValidate;
 
 public final class RestServices {
 
@@ -68,5 +69,58 @@ public final class RestServices {
         success.put("expires_in", EntityUtilProperties.getPropertyValue("security", "security.jwt.token.expireTime", "1800", delegator));
         success.put("token_type", "Bearer");
         return success;
+    }
+	
+	/**
+     * Validate  a JWT authentication token .
+     *
+     * <p>This service validates a signed JWT token 
+     * . The token can be used for authenticated REST
+     * API access.</p>
+    
+     *
+     * @param ctx the service execution context providing access to Delegator and environment
+     * @param context input parameters map containing:
+     *        <ul>
+     *            <li>{@code userLogin} - the authenticated user login entity</li>
+     *        </ul>
+     * @return a service success response map containing:
+     *         <ul>
+     *             <li>{@code access_token} - generated JWT token</li>
+     *             <li>{@code expires_in} - token validity duration in seconds</li>
+     *             <li>{@code token_type} - token type ("Bearer")</li>
+     *         </ul>
+     */
+	
+	public static Map<String, Object> validateReceivedToken(DispatchContext dctx, Map<String, ?> context) {
+        Delegator delegator = dctx.getDelegator();
+        String token = (String) context.get("token");
+
+        Map<String, Object> result = ServiceUtil.returnSuccess();
+
+        if (UtilValidate.isEmpty(token)) {
+            result.put("isValid", Boolean.FALSE);
+            result.put("message", "Token is missing.");
+            return result;
+        }
+
+        // Strip "Bearer " prefix if the caller passed the full Authorization header value
+        if (token.startsWith("Bearer ")) {
+            token = token.substring(7).trim();
+        }
+
+        // Validate using OFBiz built-in JWTManager (returns claims map or error map)
+        Map<String, Object> claims = JWTManager.validateToken(delegator, token);
+
+        if (ServiceUtil.isError(claims)) {
+            result.put("isValid", Boolean.FALSE);
+            result.put("message", ServiceUtil.getErrorMessage(claims));
+        } else {
+            result.put("isValid", Boolean.TRUE);
+            result.put("userLoginId", claims.get("userLoginId"));
+            result.put("message", "Token is valid.");
+        }
+
+        return result;
     }
 }

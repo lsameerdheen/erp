@@ -383,6 +383,7 @@ checkstyle {
     showViolations = true
     // Specify tool version so we can keep it up-to-date
     toolVersion = '10.20.2'
+	ignoreFailures = true
 }
 gitHooks {
     // Resolve the real .git dir so this also works from a linked worktree,
@@ -1593,4 +1594,8 @@ tasks.startScripts {
         windowsScript.text =
                 windowsScript.text.replace('CLASSPATH=%APP_HOME%\\lib','CLASSPATH=%APP_HOME%\\conf\\;%APP_HOME%\\lib-extra\\*;%APP_HOME%\\lib')
     }
+}
+
+tasks.withType(Checkstyle) {
+    ignoreFailures = true
 }

@@ -189,6 +189,55 @@ public class AuthenticationResource {
 
         return RestApiUtil.success("Token refreshed.", tokenPayload);
     }
+	
+	
+	
+	/**
+     * validate token.
+     * <p>
+     * Subclasses overriding this method should ensure they call the parent implementation
+     * or handle JWT validation and token generation securely.
+     * </p>
+     *
+     * @param validateToken The token to be validated provided in the request header.
+     * @return A response containing the new access and refresh tokens.
+    ]*/
+    @POST
+    @Produces(MediaType.APPLICATION_JSON)
+    @Path("/validate-token")
+    @Operation(description = "validate access token provided a generated token.")
+    public Response validateToken(@HeaderParam("Validate-Token") String validateToken) {
+
+        Delegator delegator = (Delegator) servletContext.getAttribute("delegator");
+        httpRequest.setAttribute("delegator", delegator);
+        httpRequest.setAttribute("dispatcher", delegator);
+        Map<String, Object> claims = JWTManager.validateToken(delegator, validateToken);
+
+        if (claims.containsKey(ModelService.ERROR_MESSAGE)) {
+            return RestApiUtil.error(Response.Status.UNAUTHORIZED.getStatusCode(), Response.Status.UNAUTHORIZED.getReasonPhrase(),
+                    "Unauthorized: " + claims.get(ModelService.ERROR_MESSAGE));
+        }
+
+        if (!claims.containsKey("apiGroupPath")) {
+            return RestApiUtil.error(Response.Status.UNAUTHORIZED.getStatusCode(), Response.Status.UNAUTHORIZED.getReasonPhrase(),
+                    "Unauthorized: RefreshToken does not specify api");
+        }
+        String userLoginId = (String) claims.get("userLoginId");
+        GenericValue userLogin = getActiveUserLogin(delegator, userLoginId);
+        if (userLogin == null) {
+            return RestApiUtil.error(Response.Status.UNAUTHORIZED.getStatusCode(), Response.Status.UNAUTHORIZED.getReasonPhrase(),
+                    "Unauthorized: Invalid refresh token.");
+        }
+
+        Map<String, String> newClaims = UtilMisc.toMap("userLoginId", userLoginId,
+                "apiGroupPath", claims.get("apiGroupPath"));
+        //String newAccessToken = JWTManager.createJwt(delegator, newClaims);
+        //String newRefreshToken = JWTManager.createRefreshToken(delegator, newClaims);
+
+        Map<String, Object> tokenPayload = UtilMisc.toMap("access_token", validateToken , "token_type", "Bearer");
+
+        return RestApiUtil.success("Token Validated.", tokenPayload);
+    }
 
     /**
      * Looks up the {@code UserLogin} named by a validated refresh token's claims and confirms

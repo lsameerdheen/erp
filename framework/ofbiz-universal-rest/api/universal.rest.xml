@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="https://ofbiz.apache.org/dtds/rest-api.xsd"
+     name="erp" displayName="OFBiz Universal ERP Gateway" description="Dynamic Gateway for all OFBiz ERP Services">
+
+    <resource name="execute" path="/execute" displayName="Execute Any ERP Service">
+        <operation verb="post" consume="application/json" produce="application/json">
+            <service name="executeAnyOfbizService"/>
+        </operation>
+    </resource>
+
+    <resource name="catalog" path="/catalog" displayName="List All ERP Services">
+        <operation verb="post" consume="application/json" produce="application/json">
+            <service name="listAllOfbizServices"/>
+        </operation>
+    </resource>
+
+</api>

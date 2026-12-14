@@ -105,7 +105,7 @@ under the License.
     </service>
 
     <service name="storeOrder" engine="java" validate="true" auth="true"
-            location="org.apache.ofbiz.order.order.OrderServices" invoke="createOrder">
+            location="org.apache.ofbiz.order.order.OrderServices" invoke="createOrder" export="true"> 
         <description>Creates order entities</description>
         <attribute name="partyId" type="String" mode="IN" optional="false">
             <type-validate>
@@ -1073,7 +1073,7 @@ under the License.
 
     <!-- order lookup services -->
     <service name="findOrders" engine="java" transaction-timeout="300" auth="true"
-            location="org.apache.ofbiz.order.order.OrderLookupServices" invoke="findOrders">
+            location="org.apache.ofbiz.order.order.OrderLookupServices" invoke="findOrders" export="true">
         <description>Uses dynamic view entity to find orders; returns a list of Order (OrderHeader) objects</description>
         <!-- order header fields -->
         <attribute name="orderId" type="String" mode="IN" optional="true"/>

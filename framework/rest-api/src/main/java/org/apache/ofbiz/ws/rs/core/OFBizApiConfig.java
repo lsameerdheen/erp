@@ -106,8 +106,10 @@ public class OFBizApiConfig extends ResourceConfig {
             String componentName = component.getComponentName();
             try {
                 String apiDirPath = ComponentConfig.getRootLocation(componentName) + "/api";
+				System.out.println("apiDirPath = " +  apiDirPath);
                 File apiDir = new File(apiDirPath);
                 if (!apiDir.exists() || !apiDir.isDirectory()) {
+					System.out.println("apiDirPath does not exist= "+ apiDirPath);
                     continue;
                 }
                 File[] restXmlFiles = apiDir.listFiles((dir, name) -> name.endsWith(".rest.xml"));

@@ -32,7 +32,14 @@ under the License.
         <attribute name="token_type" type="String" mode="OUT" optional="false"/>
     </service>
 
-
+	<service name="validateReceivedToken" engine="java" export="true" auth="false"
+             location="org.apache.ofbiz.ws.rs.services.RestServices" invoke="validateReceivedToken">
+        <description>Validates a received JWT or custom authentication token</description>
+        <attribute name="token" type="String" mode="IN" optional="false"/>
+        <attribute name="isValid" type="Boolean" mode="OUT" optional="false"/>
+        <attribute name="userLoginId" type="String" mode="OUT" optional="true"/>
+        <attribute name="message" type="String" mode="OUT" optional="true"/>
+    </service>
 
     <!-- Example Services -->
     <!-- The services listed below serve to provide simple examples on how to use the REST-API component -->
@@ -76,5 +83,7 @@ under the License.
         <description>TestService that returns its locale</description>
         <attribute name="myInput" type="String" mode="INOUT" optional="false"/>
     </service>
+	
+	
 
 </services>
