@@ -1,0 +1,24 @@
+# Dockerfile for building and running Apache OFBiz on OpenShift
+FROM eclipse-temurin:17-jdk
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git curl unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV GRADLE_USER_HOME=/ofbiz/.gradle
+WORKDIR /ofbiz
+
+COPY . /ofbiz/
+
+# The gradle wrapper jar is not committed to the Apache OFBiz repository.
+RUN sh gradle/init-gradle-wrapper.sh \
+    && chmod +x gradlew \
+    && chmod -R a+rwX /ofbiz
+
+# Warm the Gradle distribution and dependency cache during the image build.
+RUN ./gradlew --no-daemon --console=plain generateSecretKeys classes
+
+EXPOSE 8080 8443
+
+# On first run initialize the database (cleanAll + loadAll), then start OFBiz.
+CMD ["sh", "-c", "if [ ! -f /ofbiz/state/.initialized ]; then ./gradlew --no-daemon --console=plain cleanAll loadAll && mkdir -p /ofbiz/state && touch /ofbiz/state/.initialized; fi && ./gradlew --no-daemon --console=plain ofbiz"]
