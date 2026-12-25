@@ -14,7 +14,9 @@ COPY . /ofbiz/
 # The gradle wrapper jar is not committed to the Apache OFBiz repository.
 RUN sh gradle/init-gradle-wrapper.sh \
     && chmod +x gradlew \
-    && chmod -R g+rwX /ofbiz
+    && mkdir -p /ofbiz/state /ofbiz/.gradle \
+    && chmod -R g=u /ofbiz \
+    && chmod -R 0775 /ofbiz /ofbiz/.gradle
 
 # Pre-fetch Gradle distribution/wrapper only (avoid heavy compile during build to fit sandbox limits).
 RUN ./gradlew --no-daemon --console=plain --version
@@ -22,4 +24,4 @@ RUN ./gradlew --no-daemon --console=plain --version
 EXPOSE 8443 8080
 
 # On first run initialize the database (cleanAll + loadAll), then start OFBiz.
-CMD ["sh", "-c", "if [ ! -f /ofbiz/state/.initialized ]; then ./gradlew --no-daemon --console=plain cleanAll loadAll && mkdir -p /ofbiz/state && touch /ofbiz/state/.initialized; fi && exec ./gradlew --no-daemon --console=plain ofbiz"]
+CMD ["sh", "-c", "mkdir -p  && if [ ! -f /ofbiz/state/.initialized ]; then ./gradlew --no-daemon --console=plain cleanAll loadAll && touch /ofbiz/state/.initialized; fi && exec ./gradlew --no-daemon --console=plain ofbiz"]
