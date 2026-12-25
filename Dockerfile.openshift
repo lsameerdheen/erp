@@ -15,7 +15,7 @@ COPY . /ofbiz/
 RUN sh gradle/init-gradle-wrapper.sh \
     && chmod +x gradlew \
     && mkdir -p /ofbiz/state /ofbiz/.gradle \
-    && chmod -R g=u /ofbiz
+    && chmod -R a+rwX /ofbiz
 
 # Pre-fetch Gradle distribution/wrapper only (avoid heavy compile during build to fit sandbox limits).
 RUN ./gradlew --no-daemon --console=plain --version
@@ -23,4 +23,4 @@ RUN ./gradlew --no-daemon --console=plain --version
 EXPOSE 8443 8080
 
 # On first run initialize the database (cleanAll + loadAll), then start OFBiz.
-CMD ["sh", "-c", "export HOME=/ofbiz/state; export GRADLE_USER_HOME=/ofbiz/state/gradle-home; mkdir -p \"\" /ofbiz/state/gradle-project; if [ ! -f /ofbiz/state/.initialized ]; then ./gradlew --no-daemon --gradle-user-home=\"\" --project-cache-dir=/ofbiz/state/gradle-project --console=plain cleanAll loadAll && touch /ofbiz/state/.initialized; fi; exec ./gradlew --no-daemon --gradle-user-home=\"\" --project-cache-dir=/ofbiz/state/gradle-project --console=plain ofbiz"]
+CMD ["sh", "-c", "export HOME=/ofbiz/state; export GRADLE_USER_HOME=/ofbiz/state/gradle-home; mkdir -p \"$GRADLE_USER_HOME\" /ofbiz/state/gradle-project; if [ ! -f /ofbiz/state/.initialized ]; then ./gradlew --no-daemon --gradle-user-home=\"$GRADLE_USER_HOME\" --project-cache-dir=/ofbiz/state/gradle-project --console=plain cleanAll loadAll && touch /ofbiz/state/.initialized; fi; exec ./gradlew --no-daemon --gradle-user-home=\"$GRADLE_USER_HOME\" --project-cache-dir=/ofbiz/state/gradle-project --console=plain ofbiz"]
