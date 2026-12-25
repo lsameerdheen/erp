@@ -417,7 +417,7 @@ access. For a detailed description see the core/docs/entityconfig.html file.
         <read-data reader-name="ext-demo"/>
         <inline-jdbc
                 jdbc-driver="org.postgresql.Driver"
-                jdbc-uri="jdbc:postgresql://ofbiz-postgres.svc.cluster.local/ofbiz"
+jdbc-uri="jdbc:postgresql://ofbiz-postgres.ameerdeen-dev.svc.cluster.local:5432/ofbiz"
                 jdbc-username="ofbiz"
                 jdbc-password="ofbiz"
                 isolation-level="ReadCommitted"
@@ -454,7 +454,7 @@ access. For a detailed description see the core/docs/entityconfig.html file.
         <read-data reader-name="ext-demo"/>
         <inline-jdbc
                 jdbc-driver="org.postgresql.Driver"
-                jdbc-uri="jdbc:postgresql://ofbiz-postgres.svc.cluster.local/ofbizolap"
+jdbc-uri="jdbc:postgresql://ofbiz-postgres.ameerdeen-dev.svc.cluster.local:5432/ofbizolap"
                 jdbc-username="ofbiz"
                 jdbc-password="ofbiz"
                 isolation-level="ReadCommitted"
@@ -491,7 +491,7 @@ access. For a detailed description see the core/docs/entityconfig.html file.
         <read-data reader-name="ext-demo"/>
         <inline-jdbc
                 jdbc-driver="org.postgresql.Driver"
-                jdbc-uri="jdbc:postgresql://ofbiz-postgres.svc.cluster.local/ofbiztenant"
+jdbc-uri="jdbc:postgresql://ofbiz-postgres.ameerdeen-dev.svc.cluster.local:5432/ofbiztenant"
                 jdbc-username="ofbiz"
                 jdbc-password="ofbiz"
                 isolation-level="ReadCommitted"
@@ -699,7 +699,7 @@ access. For a detailed description see the core/docs/entityconfig.html file.
         <read-data reader-name="ext-demo"/>
         <inline-jdbc
                 jdbc-driver="com.p6spy.engine.spy.P6SpyDriver"
-                jdbc-uri="jdbc:postgresql://127.0.0.1/ofbiz"
+                jdbc-uri="jdbc:postgresql://ofbiz-postgres.ameerdeen-dev.svc.cluster.local:5432/ofbiz"
                 jdbc-username="ofbiz"
                 jdbc-password="ofbiz"
                 isolation-level="ReadCommitted"
@@ -852,3 +852,5 @@ access. For a detailed description see the core/docs/entityconfig.html file.
             time-between-eviction-runs-millis="600000"/>
     </datasource>
 </entity-config>
+
+
