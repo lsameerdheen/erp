@@ -109,7 +109,7 @@ apache-mime4j-core = "0.8.15"
 # CVE-2024-29857, CVE-2024-30171, CVE-2024-30172, CVE-2024-34447
 bcprov-jdk18on = "1.86"
 # CVE-2022-4065
-testng = "7.12.0"
+testng = "7.13.0"
 
 [libraries]
 metadata-extractor = { module = "com.drewnoakes:metadata-extractor", version.ref = "metadata-extractor" }
